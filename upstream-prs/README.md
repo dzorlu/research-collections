@@ -7,11 +7,11 @@ State on 2026-11-25. We train vision models with RL on computer-use episodes: [m
 | PR | Qwen VL (Megatron) | GLM-5.3 (torchtitan) | State |
 |---|---|---|---|
 | [router#28](https://github.com/radixark/sgl-router-for-miles/pull/28) | yes | yes | merged |
-| [sglang#47402](https://github.com/sgl-project/sglang/pull/47402) | yes | yes | needs review (Rockdu) |
+| [sglang#47402](https://github.com/sgl-project/sglang/pull/47402) | yes | yes | cut to the `serving_chat.py` fix per Rockdu's review; waits for him to run CI |
 | [miles#4770](https://github.com/radixark/miles/pull/4770) | yes | yes | needs review |
 | [miles#4521](https://github.com/radixark/miles/pull/4521) | yes | yes | needs review |
 | [miles#4516](https://github.com/radixark/miles/pull/4516) | yes (parsers) | no (the bug shows only on Qwen) | conflicts with main; needs review |
-| [sglang#47674](https://github.com/sgl-project/sglang/pull/47674) | | yes | approved, waits for Rockdu to merge |
+| [sglang#47674](https://github.com/sgl-project/sglang/pull/47674) | | yes | merged |
 | [miles#4588](https://github.com/radixark/miles/pull/4588) | | yes | needs review |
 | [miles#4520](https://github.com/radixark/miles/pull/4520) | | yes | needs review |
 | [sglang#47203](https://github.com/sgl-project/sglang/pull/47203) | | yes (many tool calls per turn) | needs review |
@@ -36,9 +36,8 @@ Contrived example: one image expands to 3 tokens, and the placeholder ID is `9`.
 #                  after:  sends start_len=0, asks SGLang to return its expanded prompt
 #   router#28      before: dropped start_len on chat
 #                  after:  passes it through
-#   sglang#47402   before: decodes [1, 9, 5] to text and re-tokenizes, may run [1, 9, 4];
-#                          drops imgA on turn 1
-#                  after:  runs [1, 9, 5] as sent, keeps imgA
+#   sglang#47402   before: input_ids with start_len=0 → drops imgA from the messages
+#                  after:  keeps imgA for the token-space processor
 #   sglang#47674   before: GLM-5.3 has no token-space processor; the old one ignores start_len
 #                  after:  expands 9 → [9, 9, 9]
 
