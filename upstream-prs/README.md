@@ -1,13 +1,13 @@
 # Our PRs to miles and SGLang
 
-State on 2026-11-25. We train vision models with RL on computer-use episodes: [miles](https://github.com/radixark/miles) trains, [SGLang](https://github.com/sgl-project/sglang) generates. Branches live on the forks [dzorlu/miles](https://github.com/dzorlu/miles), [dzorlu/sglang](https://github.com/dzorlu/sglang) and [dzorlu/sgl-router-for-miles](https://github.com/dzorlu/sgl-router-for-miles), one worktree per PR under `~/repos/`. Tests run in the CI image on Modal with [../miles-harness/modal/miles_tests.py](../miles-harness/modal/miles_tests.py).
+State on 2026-11-30. We train vision models with RL on computer-use episodes: [miles](https://github.com/radixark/miles) trains, [SGLang](https://github.com/sgl-project/sglang) generates. Branches live on the forks [dzorlu/miles](https://github.com/dzorlu/miles), [dzorlu/sglang](https://github.com/dzorlu/sglang) and [dzorlu/sgl-router-for-miles](https://github.com/dzorlu/sgl-router-for-miles), one worktree per PR under `~/repos/`. Tests run in the CI image on Modal with [../miles-harness/modal/miles_tests.py](../miles-harness/modal/miles_tests.py).
 
 ## Which PRs each model needs
 
 | PR | Qwen VL (Megatron) | GLM-5.3 (torchtitan) | State |
 |---|---|---|---|
 | [router#28](https://github.com/radixark/sgl-router-for-miles/pull/28) | yes | yes | merged |
-| [sglang#47402](https://github.com/sgl-project/sglang/pull/47402) | yes | yes | cut to the `serving_chat.py` fix per Rockdu's review; waits for him to run CI |
+| [sglang#47402](https://github.com/sgl-project/sglang/pull/47402) | yes | yes | merged |
 | [miles#4770](https://github.com/radixark/miles/pull/4770) | yes | yes | needs review |
 | [miles#4521](https://github.com/radixark/miles/pull/4521) | yes | yes | needs review |
 | [miles#4516](https://github.com/radixark/miles/pull/4516) | yes (parsers) | no (the bug shows only on Qwen) | conflicts with main; needs review |
