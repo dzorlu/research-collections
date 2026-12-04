@@ -1,6 +1,6 @@
 # Our PRs to miles and SGLang
 
-State on 2026-11-30. We train vision models with RL on computer-use episodes: [miles](https://github.com/radixark/miles) trains, [SGLang](https://github.com/sgl-project/sglang) generates. Branches live on the forks [dzorlu/miles](https://github.com/dzorlu/miles), [dzorlu/sglang](https://github.com/dzorlu/sglang) and [dzorlu/sgl-router-for-miles](https://github.com/dzorlu/sgl-router-for-miles), one worktree per PR under `~/repos/`. Tests run in the CI image on Modal with [../miles-harness/modal/miles_tests.py](../miles-harness/modal/miles_tests.py).
+State on 2026-12-04. We train vision models with RL on computer-use episodes: [miles](https://github.com/radixark/miles) trains, [SGLang](https://github.com/sgl-project/sglang) generates. Branches live on the forks [dzorlu/miles](https://github.com/dzorlu/miles), [dzorlu/sglang](https://github.com/dzorlu/sglang) and [dzorlu/sgl-router-for-miles](https://github.com/dzorlu/sgl-router-for-miles), one worktree per PR under `~/repos/`. Tests run in the CI image on Modal with [../miles-harness/modal/miles_tests.py](../miles-harness/modal/miles_tests.py).
 
 ## Which PRs each model needs
 
@@ -16,7 +16,7 @@ State on 2026-11-30. We train vision models with RL on computer-use episodes: [m
 | [miles#4520](https://github.com/radixark/miles/pull/4520) | | yes | needs review |
 | [sglang#47203](https://github.com/sgl-project/sglang/pull/47203) | | yes (many tool calls per turn) | needs review |
 
-The miles PRs are current with main. Their GPU tests pass on one L4 with torchtitan 0.4.0: #4588 94 passed, #4520 47 passed, #4521 78 passed and 1 failed (Modal's sandbox has no `RssAnon` line). A GLM-5.3 training run on current main is still owed.
+#4770 is current with main as of 2026-12-04 (merge fbe20c7d34; image and merge tests pass in the dev-202612040546 CI image). Their GPU tests pass on one L4 with torchtitan 0.4.0: #4588 94 passed, #4520 47 passed, #4521 78 passed and 1 failed (Modal's sandbox has no `RssAnon` line). A GLM-5.3 training run on current main is still owed.
 
 ## One session, PR by PR
 
