@@ -85,6 +85,28 @@ LoCoMo, LongMemEval, MemoryAgentBench and PersonaMem-v2 are not evidence of cont
 
 Controls most papers leave out: past attempts kept in the prompt as a baseline; a no-memory floor and a told-the-answer ceiling; the memory state alone with the history removed; shuffled memory; a re-test of earlier tasks after later ones; outside general-ability tests after the stream; several stream seeds; a held-out split. None of the 23 workshop memory and harness papers read in full re-tests earlier tasks.
 
+### How weight methods fail, as measured
+
+From a reading pass on 22 knowledge-update papers and 11 agent-stream papers (2026-12-04). Each row is one paper's own number.
+
+| Failure | Method, model | Number | Reference | Source |
+|---|---|---|---|---|
+| Recall rises, combining facts does not | SEEKR (LoRA with replay), Llama-3.1-8B | update +66.1, compositional +2.6 | fact in prompt +65.0, +21.5 | [2609.38543](https://arxiv.org/abs/2609.38543) Table 8 |
+| Loss falls, nothing can be generated | LoRA r8, one step, Qwen3-4B | 0 of 48 recalled | BM25 memory 48 of 48 | [2607.00368](https://arxiv.org/abs/2607.00368) |
+| Teacher forcing overstates an edit | AlphaEdit, Qwen2.5-7B | 0.986 teacher-forced, 0.201 generated | | [2609.36748](https://arxiv.org/abs/2609.36748) Table 1 |
+| The model states the fact and does not answer | repeated-statement writes, Qwen3-4B | lenient minus strict 26 to 28 points | varied examples 3 to 4 | [2607.11020](https://arxiv.org/abs/2607.11020) |
+| Later writes erase earlier ones | naive sequential LoRA, 100 tasks, Qwen3-4B | half-life 1 to 2 tasks | best composition 19 to 44 | [2609.06986](https://arxiv.org/abs/2609.06986) |
+| General ability falls | varied-example LoRA, 20 writes, Qwen3-4B | 81.0% to 62.3% | | [2607.11020](https://arxiv.org/abs/2607.11020) App. F |
+| Neighbouring facts flip | one LoRA fact update | 21 to 52% of previously correct neighbours | | [2609.08067](https://arxiv.org/abs/2609.08067) Table 6 |
+| The stale value survives an update | Temp-LoRA | accuracy 0.162, stale-value rate 0.238 | session RAG 0.845 | [2607.12893](https://arxiv.org/abs/2607.12893) Table 3 |
+| No abstention after a fact expires | PCGrad LoRA, Qwen3-1.7B | abstention 0.00 | | [2611.25235](https://arxiv.org/abs/2611.25235) Table 2 |
+| False claims are absorbed | LoRA that selects claims by surprise, Qwen2.5-1.5B | 99 to 100% of false claims about known facts | | [2610.39840](https://arxiv.org/abs/2610.39840) |
+| Generated adapters fail in batch | Doc-to-LoRA, Qwen3-4B | consolidation rate 94.9 single, 23.7 for a batch of 50 | | [2610.20399](https://arxiv.org/abs/2610.20399) Tables 13, 15 |
+| The last checkpoint flips the ranking | hierarchy minus replay, Llama-3.2-1B | −4.9 points at month 23, +13.1 at month 24 | | [2609.03900](https://arxiv.org/abs/2609.03900) |
+| On agent streams, context beats weights | GRPO into one LoRA, Qwen3.5-9B | 37.0 | past successes in the prompt 49.4 | [2611.19700](https://arxiv.org/abs/2611.19700) Table 2 |
+
+No agent-stream paper with a weight-update arm defines a forgetting metric, and none defines one for a rule that leaves and returns.
+
 ## 2. Approaches and their papers
 
 An agent is a model plus the things around it: a prompt, a memory store, tools. Learning can land in any of them. The groups below go from the most reversible place (the prompt) to the most permanent (the weights).
